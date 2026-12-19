@@ -1,0 +1,338 @@
+#include <vector>
+#include <iostream>
+#include <fstream>
+#include <string>
+#include <iomanip>
+#include <cstdlib>
+using namespace std;
+
+#define clientnamefile "client.text"
+
+struct sClient
+{
+    string AccountNumber;
+    string PinCode;
+    string Name;
+    string Phone;
+    double AccountBalance;
+    bool markFordelet = false;
+};
+
+vector <string> SplitTokens(string s1, string Delim)
+{
+	vector <string> tempVec;
+    string word = "";
+    size_t po;
+    while((po = s1.find(Delim)) != string::npos)
+    {
+       word = s1.substr(0,po);
+       if(Delim != "")
+       {
+        tempVec.push_back(word);
+       } 
+		s1.erase(0, po + Delim.length());
+    }
+    if(s1 != "")
+    {
+        tempVec.push_back(s1);
+    }
+    return tempVec;
+}
+
+sClient ConvertLineDataToRecord(string Record)
+{
+    vector <string> VRecord = SplitTokens(Record , "<#//#");
+    sClient result ;
+    result.AccountNumber = VRecord[0];
+    result.PinCode = VRecord[1];
+    result.Name = VRecord[2]; 
+    result.Phone = VRecord[3];
+    result.AccountBalance = stod(VRecord[4]);
+    return result;
+}
+
+vector <sClient> SaveClientRecordToVector(string filename)
+{
+    vector <sClient> VSclient;
+    fstream Myfile(filename, ios::in);
+    if(Myfile.is_open())
+    {
+        string line;
+        sClient client;
+        while(getline(Myfile,line))
+        {
+            client =ConvertLineDataToRecord(line);
+            VSclient.push_back(client);
+        }
+        Myfile.close();
+    }
+    return VSclient;
+}
+
+ 
+void PrintCurrentLine(sClient  stClient)
+{
+    	cout << "| " << setw(15) << left <<  stClient.AccountNumber
+		<< "| " << setw(10) << left << stClient.PinCode
+		<< "| " << setw(40) << left << stClient.Name
+		<< "| " << setw(12) << left << stClient.Phone
+		<< "| " << setw(12) << left << stClient.AccountBalance << " |" << endl;
+}
+
+void PrintAllClients(const vector <sClient>& VClient)
+{
+    cout<<"\n\t\t\t\tCLIENT LIST ("<<VClient.size()<<") CLIENT (s)\n";
+	cout << "_______________________________________________________________________________________________________\n\n";
+    cout<<"|"<<left<<setw(15)<<"Account Number"
+    <<"|"<<left<<setw(10)<<"Pin Code"
+    <<"|"<<left<<setw(40)<<"Client Name"
+    <<"|"<<left<<setw(12)<<"Phone"
+    <<"|"<<left<<setw(12)<<"Balance"<<endl;
+    cout << "_______________________________________________________________________________________________________\n\n";
+    for(const sClient &S : VClient)
+    {
+        PrintCurrentLine(S);
+    }
+    cout << "_______________________________________________________________________________________________________\n\n";
+}
+
+string GetAccountNumberFromLine(const string &line, const string &delim = "<#//#")
+{
+    size_t po = line.find(delim);
+    if(po != string::npos)
+    {
+        return line.substr(0,po);
+    }
+    return "";
+}
+
+bool CheckAccountNumber(const string &namefile ,const string& targetAccountNumber)
+{
+    fstream Myfile(namefile, ios::in);
+
+    if (Myfile.is_open())
+    {
+        string line;
+
+        while (getline(Myfile, line))
+        {
+            if(GetAccountNumberFromLine(line) == targetAccountNumber)
+                {    
+                    Myfile.close();
+                    return true;
+                    break;
+                }
+        }
+
+        Myfile.close();
+    }
+
+    return false;
+}
+
+void SaveClientToFile(const string &namefile ,const string &datafile)
+{
+    fstream Myfile(namefile, ios::out | ios::app);
+
+    if (Myfile.is_open())
+    {
+        Myfile << datafile << endl;
+        Myfile.close();
+    }
+}
+
+string ClientToLine(sClient client, string delim = "<#//#")
+{
+    string result = "";
+
+    result += client.AccountNumber + delim;
+    result += client.PinCode + delim;
+    result += client.Name + delim;
+    result += client.Phone + delim;
+    result += to_string(client.AccountBalance);
+
+    return result;
+}
+
+void AddClientRecord()
+{
+    sClient client;
+    cout<<"----------------------------------------------------------------------------\n";
+    cout<<"\t\t\t \033[92m add New client  Screnn \033[0m \n";
+    cout<<"----------------------------------------------------------------------------\n";
+    cout<<"adding New client :\n";
+    cout << "\nEnter account number: ";
+    cin >> client.AccountNumber;
+    
+    if (CheckAccountNumber(clientnamefile, client.AccountNumber))
+    {
+        cout << "client with ["<<client.AccountNumber<<"] already exists enter another Account Nmber?\n"; 
+        AddClientRecord();
+        return;
+    }
+    
+    cout << "Enter pin code: ";
+    cin >> client.PinCode;
+    
+    cout << "Enter name: ";
+    cin.ignore();
+    getline(cin, client.Name);
+    
+    cout << "Enter phone: ";
+    getline(cin, client.Phone);
+    
+    cout << "Enter account balance: ";
+    cin >> client.AccountBalance;
+    
+    SaveClientToFile(clientnamefile, ClientToLine(client));
+    cout << "\nClient added successfully!\n";
+}
+
+void AddNewClient()
+{
+    char pin = 'n';
+
+    do
+    {
+        system("cls");
+
+        AddClientRecord();
+
+        cout << "\nDo you want to add more clients? Y/N? ";
+        cin >> pin;
+
+    } while (pin == 'y' || pin == 'Y');
+}
+
+void ReturnToMainMenu()
+{
+    system("pause");
+    system("cls"); 
+}
+
+void LoadValidClients(string filename, vector<sClient>& vClient)
+{
+    fstream Myfile;
+    Myfile.open(filename, ios::out);
+
+    if (Myfile.is_open())
+    {
+        string Dataline;
+
+        for (sClient& C : vClient)
+        {
+            if (C.markFordelet == false)
+            {
+                Dataline = ClientToLine(C);
+                Myfile << Dataline << endl;
+            }
+        }
+
+        Myfile.close();
+    }
+}
+
+bool markfordeleteClientAccountNumber(string AccountNumber, vector <sClient> &vClient)
+{
+      for(sClient &C : vClient)
+    {
+        if(C.AccountNumber == AccountNumber)
+        {
+            C.markFordelet = true;
+            return true;
+        }
+    }
+    return false;
+}
+string readclientAccountNumber()
+{
+    string AccountNumber = "";
+    cout<<"please enter Account Number ?";
+    cin>>AccountNumber;
+    return AccountNumber;
+}
+ bool findClientByAccountNumber(string AccountNumber, vector <sClient> vClient , sClient &Client)
+{
+    for(sClient C : vClient)
+    {
+        if(C.AccountNumber == AccountNumber)
+        {
+            Client = C;
+            return true;
+        }
+    }
+    return false;
+}
+bool deleteClientByAccountNumber(string AccountNumber, vector <sClient> &vClient)
+{
+    sClient Client;
+    char answer = 'N';
+    if(findClientByAccountNumber(AccountNumber,vClient,Client))
+    {
+        PrintCurrentLine(Client);
+        cout<<"\nare you sure you want delete this client? y/n ";
+        cin>>answer;
+        while (answer == 'y' || answer == 'Y')
+        {
+            markfordeleteClientAccountNumber(AccountNumber,vClient);
+            LoadValidClients(clientnamefile,vClient);
+            vClient = SaveClientRecordToVector(clientnamefile);
+            cout<<"\n\nclient Deleted successfully.";
+            return true;
+        }
+    }
+    else
+    {
+        cout<<"\nClient with Account Number {"<<AccountNumber<<"} is Not found!";
+        return false;
+    }
+}
+void  Menu( )
+{
+        system("cls");
+        int user;
+        cout<<"--------------------------------------------------\n";
+        cout << "\033[92m";
+        cout<<"\t\tMain Menue screen\n";
+        cout << "\033[0m";
+        cout<<"--------------------------------------------------\n";
+        cout<<"[1]  add New Client \n";
+        cout<<"[2]  Show Client List\n";
+        cout << "[3] Delete Client\n";
+        cin>>user;
+        switch(user)
+        {
+            case 1:
+            {
+                AddNewClient();
+                ReturnToMainMenu();
+                Menu();
+                break;
+            }
+            case 2:
+            {
+                system("cls");
+                vector <sClient> Client = SaveClientRecordToVector(clientnamefile);
+                PrintAllClients(Client);
+                ReturnToMainMenu();
+                Menu();
+
+                break;
+            }
+            case 3:
+            {
+                vector <sClient> Client = SaveClientRecordToVector(clientnamefile);
+                string AccountNumber = readclientAccountNumber();
+                deleteClientByAccountNumber(AccountNumber,Client);
+                break;
+            }
+            default:
+               cout<<"NO";    
+        }
+}
+ 
+int main()
+{
+    Menu();
+    return 0;
+}
