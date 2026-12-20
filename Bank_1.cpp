@@ -68,7 +68,6 @@ vector <sClient> SaveClientRecordToVector(string filename)
     }
     return VSclient;
 }
-
  
 void PrintCurrentLine(sClient  stClient)
 {
@@ -240,6 +239,7 @@ bool markfordeleteClientAccountNumber(string AccountNumber, vector <sClient> &vC
     }
     return false;
 }
+
 void cardClient(sClient  stClient)
 {
     cout<<"The following are the Client details :\n";
@@ -251,6 +251,7 @@ void cardClient(sClient  stClient)
     cout<<"Balance : "<<stClient.AccountBalance<<endl;
     cout<<"-------------------------------------------------------------\n";
 };
+
 string readclientAccountNumber()
 {
     cout<<"\n-------------------------------------------------------------\n";
@@ -261,7 +262,8 @@ string readclientAccountNumber()
     cin>>AccountNumber;
     return AccountNumber;
 }
- bool findClientByAccountNumber(string AccountNumber, vector <sClient> vClient , sClient &Client)
+
+bool findClientByAccountNumber(string AccountNumber, vector <sClient> vClient , sClient &Client)
 {
     for(sClient C : vClient)
     {
@@ -298,6 +300,7 @@ bool deleteClientByAccountNumber(string AccountNumber, vector <sClient> &vClient
         return false;
     }
 }
+
 string readclientAccountNumber1()
 {
     cout<<"\n-------------------------------------------------------------\n";
@@ -308,6 +311,7 @@ string readclientAccountNumber1()
     cin>>AccountNumber;
     return AccountNumber;
 }
+
 sClient changeClientRecord(string AccountNumber)
 {
     sClient Client;
