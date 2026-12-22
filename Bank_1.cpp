@@ -396,6 +396,7 @@ bool FindClient(string AccountNumber, vector <sClient> &vClient)
         return false;
     }
 }
+
 void Theend()
 {
     cout<<"-------------------------------------------------------------\n";
@@ -403,6 +404,7 @@ void Theend()
     cout<<"-------------------------------------------------------------\n";
 
 }
+
 void ShowMainMenu()
 {
     cout << "================================================\n";
@@ -417,6 +419,7 @@ void ShowMainMenu()
     cout << "================================================\n";
     cout << "Choose what you want to do [1 to 6]: ";
 }
+
 void  Menu( )
 {
         system("cls");
