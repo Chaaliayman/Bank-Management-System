@@ -7,7 +7,12 @@
 using namespace std;
 
 #define clientnamefile "client.text"
-
+enum enMainMenueOptions
+{
+    eAddNewClient = 1 , ListClient = 2,
+    eDeleteClient = 3 , eUpdateClient = 4
+    ,eFindClient = 5
+};
 struct sClient
 {
     string AccountNumber;
@@ -71,22 +76,22 @@ vector <sClient> SaveClientRecordToVector(string filename)
  
 void PrintCurrentLine(sClient  stClient)
 {
-    	cout << "| " << setw(15) << left <<  stClient.AccountNumber
-		<< "| " << setw(10) << left << stClient.PinCode
-		<< "| " << setw(40) << left << stClient.Name
-		<< "| " << setw(12) << left << stClient.Phone
-		<< "| " << setw(12) << left << stClient.AccountBalance << " |" << endl;
+    cout << "| " << left << setw(15) << stClient.AccountNumber
+         << "| " << left << setw(10) << stClient.PinCode
+         << "| " << left << setw(40) << stClient.Name
+         << "| " << left << setw(12) << stClient.Phone
+         << "| " << left << setw(12) << stClient.AccountBalance << "   |" << endl;
 }
 
 void PrintAllClients(const vector <sClient>& VClient)
 {
     cout<<"\n\t\t\t\tCLIENT LIST ("<<VClient.size()<<") CLIENT (s)\n";
 	cout << "_______________________________________________________________________________________________________\n\n";
-    cout<<"|"<<left<<setw(15)<<"Account Number"
-    <<"|"<<left<<setw(10)<<"Pin Code"
-    <<"|"<<left<<setw(40)<<"Client Name"
-    <<"|"<<left<<setw(12)<<"Phone"
-    <<"|"<<left<<setw(12)<<"Balance"<<endl;
+    cout << "| " << left << setw(15) << "Account Number"
+         << "| " << left << setw(10) << "Pin Code"
+         << "| " << left << setw(40) << "Client Name"
+         << "| " << left << setw(12) << "Phone"
+         << "| " << left << setw(12) << "Balance" << "   |" << endl;
     cout << "_______________________________________________________________________________________________________\n\n";
     for(const sClient &S : VClient)
     {
@@ -160,7 +165,7 @@ void AddClientRecord()
     cout<<"adding New client :\n";
     cout << "\nEnter account number: ";
     cin >> client.AccountNumber;
-    
+
     while (CheckAccountNumber(clientnamefile, client.AccountNumber))
     {
         cout << "client with ["<<client.AccountNumber<<"] already exists enter another Account Nmber?\n"; 
@@ -183,7 +188,7 @@ void AddClientRecord()
     SaveClientToFile(clientnamefile, ClientToLine(client));
     cout << "\nClient added successfully!\n";
 }
-
+ 
 void AddNewClient()
 {
     char pin = 'n';
@@ -202,7 +207,8 @@ void AddNewClient()
 
 void ReturnToMainMenu()
 {
-    system("pause");
+    cout<<"\nPress any key to go back to Main Menue...";
+    system("pause>0");
     system("cls"); 
 }
 
@@ -242,8 +248,8 @@ bool markfordeleteClientAccountNumber(string AccountNumber, vector <sClient> &vC
 
 void cardClient(sClient  stClient)
 {
-    cout<<"The following are the Client details :\n";
-    cout<<"\n-------------------------------------------------------------\n";
+    cout<<"\nThe following are the Client details :\n";
+    cout<<"------------------------------------------------------------\n";
     cout<<"Account Number : "<<stClient.AccountNumber<<endl;
     cout<<"Pin Code : "<<stClient.PinCode<<endl;
     cout<<"Client Name : "<<stClient.Name<<endl;
@@ -255,7 +261,7 @@ void cardClient(sClient  stClient)
 string readclientAccountNumber()
 {
     cout<<"\n-------------------------------------------------------------\n";
-    cout<<"\t\t\tDelete Client Screen";
+    cout<<"\t\t\t \033[92mDelete Client Screen \033[0m";
     cout<<"\n-------------------------------------------------------------\n";
     string AccountNumber = "";
     cout<<"please enter Account Number ?";
@@ -304,7 +310,7 @@ bool deleteClientByAccountNumber(string AccountNumber, vector <sClient> &vClient
 string readclientAccountNumber1()
 {
     cout<<"\n-------------------------------------------------------------\n";
-    cout<<"\t\t\t Updata Client info";
+    cout<<"\t\t\t \033[92m Updata Client info \033[0m ";
     cout<<"\n-------------------------------------------------------------\n";
     string AccountNumber = "";
     cout<<"please enter Account Number ?";
@@ -364,40 +370,77 @@ bool UpdataClientByAccountNumber(string AccountNumber, vector <sClient> &vClient
     }
 }
 
+string readclientAccountNumber2()
+{
+    cout<<"\n-------------------------------------------------------------\n";
+ 
+    cout<<"\t\t\t \033[92m find Client screen  \033[0m ";
+    cout<<"\n-------------------------------------------------------------\n";
+    string AccountNumber = "";
+    cout<<"please enter Account Number ?";
+    cin>>AccountNumber;
+    return AccountNumber;
+}
+
+bool FindClient(string AccountNumber, vector <sClient> &vClient)
+{
+    sClient Client;
+    if(findClientByAccountNumber(AccountNumber, vClient,Client))
+    {
+        cardClient(Client);       
+        return true;
+    }
+    else{
+        cout<<"\nClient with Account Number {"<<AccountNumber<<"} is Not found!";
+        return false;
+    }
+}
+void Theend()
+{
+    cout<<"-------------------------------------------------------------\n";
+    cout << "\t\t\t \033[92m Program Ends :-) \033[0m" << endl;
+    cout<<"-------------------------------------------------------------\n";
+
+}
+void ShowMainMenu()
+{
+    cout << "================================================\n";
+    cout << "\t\t\033[92mMain Menu Screen\n\033[0m";
+    cout << "================================================\n";
+    cout << "[1]  Add New Client.\n";
+    cout << "[2]  Show Client List.\n";
+    cout << "[3]  Delete Client.\n";
+    cout << "[4]  Update Client Info.\n";
+    cout << "[5]  Find Client.\n";
+    cout << "[6]  Exit.\n";
+    cout << "================================================\n";
+    cout << "Choose what you want to do [1 to 6]: ";
+}
 void  Menu( )
 {
         system("cls");
         int user;
-        cout<<"--------------------------------------------------\n";
-        cout << "\033[92m";
-        cout<<"\t\tMain Menue screen\n";
-        cout << "\033[0m";
-        cout<<"--------------------------------------------------\n";
-        cout<<"[1]  add New Client .\n";
-        cout<<"[2]  Show Client List .\n";
-        cout << "[3]  Delete Client .\n";
-        cout<<"[4]  Updata Client info .";
+        ShowMainMenu();
         cin>>user;
         switch(user)
         {
-            case 1:
+            case enMainMenueOptions::eAddNewClient:
             {
                 AddNewClient();
                 ReturnToMainMenu();
                 Menu();
                 break;
             }
-            case 2:
+            case enMainMenueOptions::ListClient:
             {
                 system("cls");
                 vector <sClient> Client = SaveClientRecordToVector(clientnamefile);
                 PrintAllClients(Client);
                 ReturnToMainMenu();
                 Menu();
-
                 break;
             }
-            case 3:
+            case enMainMenueOptions::eDeleteClient:
             {
                 system("cls");
                 vector <sClient> Client = SaveClientRecordToVector(clientnamefile);
@@ -407,7 +450,7 @@ void  Menu( )
                 Menu();
                 break;
             }
-            case 4:
+            case enMainMenueOptions::eUpdateClient:
             {
                 system("cls");
                 vector <sClient> Client = SaveClientRecordToVector(clientnamefile);
@@ -417,9 +460,22 @@ void  Menu( )
                 Menu();
                 break;
             }
-            default:
-               cout<<"NO";    
-        }
+            case enMainMenueOptions::eFindClient:
+            {
+                system("cls");
+                vector <sClient> Client = SaveClientRecordToVector(clientnamefile);
+                string AccountNumber = readclientAccountNumber2();
+                FindClient(AccountNumber,Client);
+                ReturnToMainMenu();
+                Menu();
+                break;
+            }
+                default:
+                system("cls");
+                Theend();    
+                ReturnToMainMenu();
+                break;
+            }
 }
  
 int main()
