@@ -13,6 +13,7 @@ enum enMainMenueOptions
     eDeleteClient = 3 , eUpdateClient = 4
     ,eFindClient = 5
 };
+
 struct sClient
 {
     string AccountNumber;
