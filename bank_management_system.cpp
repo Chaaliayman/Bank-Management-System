@@ -412,31 +412,33 @@ void Theend()
     cout<<"-------------------------------------------------------------\n";
 
 }
-<<<<<<< HEAD:bank_management_system.cpp
 
-=======
 string  Deposite()
 {
     cout<<"-------------------------------------------------------------\n";
     cout << "\t\t\t \033[92m Deposit screen \033[0m" << endl;
     cout<<"-------------------------------------------------------------\n";
     string AccountNumber = "";
-    cout<<"please enter Account Number ?";
+    
+	cout<<"please enter Account Number ?";
     cin>>AccountNumber;
   
     return AccountNumber;
 }
+
 string  Withdraw()
 {
     cout<<"-------------------------------------------------------------\n";
     cout << "\t\t\t \033[92m Withdraw screen \033[0m" << endl;
     cout<<"-------------------------------------------------------------\n";
     string AccountNumber = "";
-    cout<<"please enter Account Number ?";
+
+	cout<<"please enter Account Number ?";
     cin>>AccountNumber;
   
     return AccountNumber;
 }
+
 bool  addDeposite(string AccountNumber, vector <sClient> &vClient)
 {
     sClient Client;
@@ -459,12 +461,10 @@ bool  addDeposite(string AccountNumber, vector <sClient> &vClient)
         cin>>answer;
         if(answer == 'y'| answer == 'Y')
         {
-            LoadValidClients(clientnamefile, vClient);     
+			LoadValidClients(clientnamefile, vClient);     
             cout<<"\n\nclient Deleted successfully.\n";
-        return true;
-
+       		return true;
         }
-        
     }
     else
     {
@@ -492,7 +492,7 @@ bool withdrawMany(string AccountNumber, vector <sClient> &vClient)
         cout<<"are you sure you want perfrom this transaction y/n ? ";
         cin>>answer;
         if(answer == 'y'| answer == 'Y')
-            for(sClient &C : vClient)
+			for(sClient &C : vClient)
             {
                 if(C.AccountNumber == AccountNumber)
                 {
@@ -511,7 +511,7 @@ bool withdrawMany(string AccountNumber, vector <sClient> &vClient)
         return false;
     }
 }
->>>>>>> 4454c9b (system_bank):Bank_1.cpp
+
 void ShowMainMenu()
 {
     cout << "================================================\n";
@@ -527,9 +527,7 @@ void ShowMainMenu()
     cout << "================================================\n";
     cout << "Choose what you want to do [1 to 7]: ";
 }
-<<<<<<< HEAD:bank_management_system.cpp
 
-=======
 void ShowMainMenuTow()
 {
     cout << "================================================\n";
@@ -542,6 +540,7 @@ void ShowMainMenuTow()
     cout << "================================================\n";
     cout<<"Choose what do you want to do ?[1 to 4]";
 }
+
 void PrintClientBalanceLine(sClient  stClient)
 {
     cout << "| " << left << setw(15) << stClient.AccountNumber
@@ -563,7 +562,7 @@ void ShowTotalBalances(const vector <sClient>& VClient)
     }
     cout << "_______________________________________________________________________________________________________\n\n";
 
-   long double someAccountBalance = 0.0;
+   	long double someAccountBalance = 0.0;
     for(const sClient S:VClient)
     {
             someAccountBalance += S.AccountBalance;
@@ -618,7 +617,7 @@ void Menutow()
         
         }
 } 
->>>>>>> 4454c9b (system_bank):Bank_1.cpp
+
 void  Menu( )
 {
         system("cls");
