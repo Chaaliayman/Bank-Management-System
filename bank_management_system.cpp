@@ -7,11 +7,19 @@
 using namespace std;
 
 #define clientnamefile "client.text"
+void  Menu( );
+
 enum enMainMenueOptions
 {
     eAddNewClient = 1 , ListClient = 2,
     eDeleteClient = 3 , eUpdateClient = 4
-    ,eFindClient = 5
+    ,eFindClient = 5 , eTransactions = 6
+};
+
+enum Transactions
+{
+    eDeposite = 1 , ewithdraw = 2 ,
+    etotalBalance = 3 , eMainMenu = 4
 };
 
 struct sClient
@@ -75,30 +83,30 @@ vector <sClient> SaveClientRecordToVector(string filename)
     return VSclient;
 }
  
-void PrintCurrentLine(sClient  stClient)
+void PrintCurrentLine(const sClient& stClient)
 {
     cout << "| " << left << setw(15) << stClient.AccountNumber
          << "| " << left << setw(10) << stClient.PinCode
          << "| " << left << setw(40) << stClient.Name
-         << "| " << left << setw(12) << stClient.Phone
-         << "| " << left << setw(12) << stClient.AccountBalance << "   |" << endl;
+         << "| " << left << setw(20) << stClient.Phone
+         << "| " << left << setw(12) << stClient.AccountBalance << " |" << endl;
 }
 
 void PrintAllClients(const vector <sClient>& VClient)
 {
     cout<<"\n\t\t\t\tCLIENT LIST ("<<VClient.size()<<") CLIENT (s)\n";
-	cout << "_______________________________________________________________________________________________________\n\n";
-    cout << "| " << left << setw(15) << "Account Number"
+    cout << "_____________________________________________________________________________________________________________\n\n";
+   cout << "| " << left << setw(15) << "Account Number"
          << "| " << left << setw(10) << "Pin Code"
          << "| " << left << setw(40) << "Client Name"
-         << "| " << left << setw(12) << "Phone"
-         << "| " << left << setw(12) << "Balance" << "   |" << endl;
-    cout << "_______________________________________________________________________________________________________\n\n";
+         << "| " << left << setw(20) << "Phone"
+         << "| " << left << setw(12) << "Balance" << " |" << endl;
+    cout << "_____________________________________________________________________________________________________________\n\n";
     for(const sClient &S : VClient)
     {
         PrintCurrentLine(S);
     }
-    cout << "_______________________________________________________________________________________________________\n\n";
+    cout << "_____________________________________________________________________________________________________________\n\n";
 }
 
 string GetAccountNumberFromLine(const string &line, const string &delim = "<#//#")
@@ -404,7 +412,106 @@ void Theend()
     cout<<"-------------------------------------------------------------\n";
 
 }
+<<<<<<< HEAD:bank_management_system.cpp
 
+=======
+string  Deposite()
+{
+    cout<<"-------------------------------------------------------------\n";
+    cout << "\t\t\t \033[92m Deposit screen \033[0m" << endl;
+    cout<<"-------------------------------------------------------------\n";
+    string AccountNumber = "";
+    cout<<"please enter Account Number ?";
+    cin>>AccountNumber;
+  
+    return AccountNumber;
+}
+string  Withdraw()
+{
+    cout<<"-------------------------------------------------------------\n";
+    cout << "\t\t\t \033[92m Withdraw screen \033[0m" << endl;
+    cout<<"-------------------------------------------------------------\n";
+    string AccountNumber = "";
+    cout<<"please enter Account Number ?";
+    cin>>AccountNumber;
+  
+    return AccountNumber;
+}
+bool  addDeposite(string AccountNumber, vector <sClient> &vClient)
+{
+    sClient Client;
+    char answer = 'n';
+    double sum = 0;
+    if(findClientByAccountNumber(AccountNumber, vClient,Client))
+    {
+        cardClient(Client);  
+        cout<<"please enter deposit amount?";
+        cin >>sum;
+        for(sClient &C : vClient)
+        {
+            if(C.AccountNumber == AccountNumber)
+            {
+                C.AccountBalance += sum;
+                break;
+            }
+        }
+        cout<<"are you sure you want perfrom this transaction y/n ? ";
+        cin>>answer;
+        if(answer == 'y'| answer == 'Y')
+        {
+            LoadValidClients(clientnamefile, vClient);     
+            cout<<"\n\nclient Deleted successfully.\n";
+        return true;
+
+        }
+        
+    }
+    else
+    {
+        cout<<"\nClient with Account Number ["<<AccountNumber<<"] is Not found!";
+        return false;
+    }
+}
+
+bool withdrawMany(string AccountNumber, vector <sClient> &vClient)
+{
+    sClient Client;
+    char answer = 'n';
+    double sum = 0;
+    if(findClientByAccountNumber(AccountNumber, vClient,Client))
+    {
+        cardClient(Client);
+        cout << "\nPlease enter withdraw amount? ";
+        cin >> sum;
+        while(sum > Client.AccountBalance || sum < 0)
+        {
+            cout<<"Amount exceeds balance, you can withdraw up to :"<<Client.AccountBalance<<endl;
+            cout << "\nPlease enter withdraw amount? ";
+            cin >>sum;
+        }  
+        cout<<"are you sure you want perfrom this transaction y/n ? ";
+        cin>>answer;
+        if(answer == 'y'| answer == 'Y')
+            for(sClient &C : vClient)
+            {
+                if(C.AccountNumber == AccountNumber)
+                {
+                    C.AccountBalance -= sum;
+                    LoadValidClients(clientnamefile, vClient);     
+                    cout<<"\n\nDone successfully. New balance is: " << C.AccountBalance << endl;
+                    return true;
+                }
+            }
+        }
+        
+    
+    else
+    {
+        cout<<"\nClient with Account Number ["<<AccountNumber<<"] is Not found!";
+        return false;
+    }
+}
+>>>>>>> 4454c9b (system_bank):Bank_1.cpp
 void ShowMainMenu()
 {
     cout << "================================================\n";
@@ -415,11 +522,103 @@ void ShowMainMenu()
     cout << "[3]  Delete Client.\n";
     cout << "[4]  Update Client Info.\n";
     cout << "[5]  Find Client.\n";
-    cout << "[6]  Exit.\n";
+    cout << "[6]  Transactions.\n";
+    cout << "[7]  Exit.\n";
     cout << "================================================\n";
-    cout << "Choose what you want to do [1 to 6]: ";
+    cout << "Choose what you want to do [1 to 7]: ";
+}
+<<<<<<< HEAD:bank_management_system.cpp
+
+=======
+void ShowMainMenuTow()
+{
+    cout << "================================================\n";
+    cout<<"\t\033[92m Transactions Menu Screen\n\033[0m";
+    cout << "================================================\n";
+    cout<<"[1]  Deposite.\n";
+    cout<<"[2]  withdraw.\n";
+    cout<<"[3]  total Balance.\n";
+    cout<<"[4]  Main Menu.\n";
+    cout << "================================================\n";
+    cout<<"Choose what do you want to do ?[1 to 4]";
+}
+void PrintClientBalanceLine(sClient  stClient)
+{
+    cout << "| " << left << setw(15) << stClient.AccountNumber
+         << "| " << left << setw(40) << stClient.Name
+         << "| " << left << setw(12) << stClient.AccountBalance << "                              |" << endl;
 }
 
+void ShowTotalBalances(const vector <sClient>& VClient)
+{
+    cout<<"\n\t\t\t\tCLIENT LIST ("<<VClient.size()<<") CLIENT (s)\n";
+	cout << "_______________________________________________________________________________________________________\n\n";
+    cout << "| " << left << setw(15) << "Account Number"
+         << "| " << left << setw(40) << "Client Name"
+         << "| " << left << setw(12) << "Balance" << "                              |" << endl;
+    cout << "_______________________________________________________________________________________________________\n\n";
+    for(const sClient &S : VClient)
+    {
+        PrintClientBalanceLine(S);
+    }
+    cout << "_______________________________________________________________________________________________________\n\n";
+
+   long double someAccountBalance = 0.0;
+    for(const sClient S:VClient)
+    {
+            someAccountBalance += S.AccountBalance;
+    }
+    cout<<"\t\t\t  total Balance = "<<someAccountBalance<<"$"<<endl;
+}
+
+void Menutow()
+{
+        system("cls");
+        int user;
+        ShowMainMenuTow();
+        cin>>user;
+        switch (user)
+        {
+        case Transactions::eDeposite: 
+        {
+            system("cls");
+            vector <sClient> Client = SaveClientRecordToVector(clientnamefile);
+            string AccountNumber = Deposite();
+            addDeposite(AccountNumber,Client);
+            ReturnToMainMenu();
+            ShowMainMenuTow();
+            Menutow();
+            break;
+        }
+        case Transactions::ewithdraw:
+        {
+            system("cls");
+            vector <sClient> Client = SaveClientRecordToVector(clientnamefile);
+            string AccountNumber = Withdraw();
+            withdrawMany(AccountNumber,Client);
+            ReturnToMainMenu();
+            ShowMainMenuTow();
+            Menutow();
+            break;
+        }
+        case Transactions::etotalBalance:
+        {
+            system("cls");
+            vector <sClient> Client = SaveClientRecordToVector(clientnamefile);
+            ShowTotalBalances(Client);
+            ReturnToMainMenu();
+            ShowMainMenuTow();
+            Menutow();
+            break;
+        }
+        case Transactions::eMainMenu:
+        {
+            Menu();
+        }
+        
+        }
+} 
+>>>>>>> 4454c9b (system_bank):Bank_1.cpp
 void  Menu( )
 {
         system("cls");
@@ -474,10 +673,15 @@ void  Menu( )
                 Menu();
                 break;
             }
-                default:
+            case enMainMenueOptions::eTransactions:
+            {
+                system("cls");
+                Menutow();
+                break;
+            }
+            default:
                 system("cls");
                 Theend();    
-                ReturnToMainMenu();
                 break;
             }
 }
