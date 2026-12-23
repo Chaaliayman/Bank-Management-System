@@ -459,7 +459,7 @@ bool	addDeposite(string AccountNumber, vector <sClient> &vClient)
         }
         cout<<"are you sure you want perfrom this transaction y/n ? ";
         cin>>answer;
-        if(answer == 'y'| answer == 'Y')
+        if(answer == 'y'|| answer == 'Y')
         {
 			LoadValidClients(clientnamefile, vClient);     
             cout<<"\n\nclient Deleted successfully.\n";
